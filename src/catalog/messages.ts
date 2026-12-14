@@ -51,6 +51,21 @@ const messages = defineMessages({
     defaultMessage: 'Organizations',
     description: 'Organizations filter.',
   },
+  domain: {
+    id: 'category.catalog.filter.domain',
+    defaultMessage: 'Domain',
+    description: 'Header for the domain filter.',
+  },
+  category: {
+    id: 'category.catalog.filter.category',
+    defaultMessage: 'Category',
+    description: 'Header for the category filter.',
+  },
+  subcategory: {
+    id: 'category.catalog.filter.subcategory',
+    defaultMessage: 'Subcategory',
+    description: 'Header for the subcategory filter.',
+  },
   languages: {
     id: 'category.catalog.filter.languages',
     defaultMessage: 'Languages',

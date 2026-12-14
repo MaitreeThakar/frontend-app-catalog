@@ -16,6 +16,8 @@ import { useCatalog } from './hooks/useCatalog';
 import messages from './messages';
 import { transformAggregationsToFilterChoices } from './utils';
 
+import { useTaxonomyLabels } from '@src/data/course-taxonomy/hooks';
+
 const CatalogPage = () => {
   const intl = useIntl();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -68,9 +70,11 @@ const CatalogPage = () => {
     }
   }, [isFetching, filterState.isFilterChangeInProgress, resetFilterProgress]);
 
+  const taxonomyLabels = useTaxonomyLabels();
+
   const tableColumns = useMemo(
-    () => transformAggregationsToFilterChoices(displayData?.aggs, intl),
-    [displayData?.aggs, intl],
+    () => transformAggregationsToFilterChoices(displayData?.aggs, intl, taxonomyLabels),
+    [displayData?.aggs, intl, taxonomyLabels],
   );
 
   if (isLoading || (!hasInitializedFromUrl && urlSearchQuery)) {
